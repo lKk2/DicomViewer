@@ -1,0 +1,81 @@
+---
+
+# DICOM Lite Viewer
+
+Visualizador de imagens médicas **DICOM (.dcm)** em C++, com interface **Qt 6** e processamento **DCMTK**. Suporta imagens monocromáticas e RGB, incluindo JPEG/RLE, com controle interativo de contraste e zoom.
+
+---
+
+## Funcionalidades
+
+* Abrir e visualizar arquivos `.dcm` via diálogo de seleção.
+* Ajuste interativo de brilho e contraste (**window/level**) clicando e arrastando o mouse.
+* Zoom com scroll do mouse.
+* Suporte a imagens monocromáticas e RGB.
+* Overlay de informações do paciente e estudo (nome, ID, sexo, data de nascimento, série, modalidade, data).
+* Alternar overlay com tecla **P**.
+* Mensagem de erro para arquivos inválidos.
+
+---
+
+## Tecnologias
+
+* **C++17**
+* **Qt 6.x**
+* **DCMTK 3.6.x**
+* **CMake**
+
+---
+
+## Estrutura do Projeto
+
+```
+DicomViewer/
+├─ src/
+│  ├─ main.cpp
+│  ├─ model/DicomModel.cpp
+│  ├─ ui/DicomViewer.cpp
+│  ├─ ui/ZoomLabel.cpp
+│  └─ ui/DicomOverlayWidget.cpp
+├─ include/
+│  ├─ model/DicomModel.h
+│  ├─ ui/DicomViewer.h
+│  ├─ ui/ZoomLabel.h
+│  └─ ui/DicomOverlayWidget.h
+├─ CMakeLists.txt
+└─ README.md
+```
+
+---
+
+## Compilação
+
+**Windows (MSVC + vcpkg):**
+
+```bash
+mkdir build
+cd build
+cmake .. -DCMAKE_TOOLCHAIN_FILE="C:/vcpkg/scripts/buildsystems/vcpkg.cmake"
+cmake --build . --config Release
+```
+
+**Linux/macOS:**
+
+```bash
+mkdir build
+cd build
+cmake ..
+make -j$(nproc)
+```
+
+---
+
+## Uso
+
+1. Execute `DicomViewer`.
+2. Abra um arquivo `.dcm`.
+3. Clique e arraste o mouse para ajustar brilho e contraste (**window/level**).
+4. Zoom com scroll do mouse.
+5. Pressione **P** para alternar overlay de informações.
+
+---
